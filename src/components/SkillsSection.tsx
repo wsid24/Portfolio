@@ -7,7 +7,7 @@ import {
     SiGit, SiGithub, SiDocker,
     SiMysql, SiLangchain,
 } from "react-icons/si";
-import { FaBrain, FaDatabase, FaDesktop, FaServer, FaNetworkWired } from "react-icons/fa";
+import { FaBrain, FaDatabase, FaDesktop, FaServer, FaNetworkWired, FaCubes, FaSitemap } from "react-icons/fa";
 import TechSphere from "./TechSphere";
 
 const EASE_OUT_EXPO = [0.16, 1, 0.3, 1] as const;
@@ -89,12 +89,14 @@ export default function SkillsSection() {
             ],
         },
         {
-            title: "CORE FUNDAMENTALS",
+            title: "CORE CS FUNDAMENTALS",
             color: "#f87171",
             skills: [
-                { name: "Operating Systems", icon: <FaDesktop /> },
-                { name: "DBMS",              icon: <FaServer /> },
-                { name: "Computer Networks", icon: <FaNetworkWired /> },
+                { name: "Operating Systems",                    icon: <FaDesktop /> },
+                { name: "Database Management Systems",          icon: <FaServer /> },
+                { name: "Computer Networks",                    icon: <FaNetworkWired /> },
+                { name: "Object-Oriented Programming",          icon: <FaCubes /> },
+                { name: "System Design",                        icon: <FaSitemap /> },
             ],
         },
     ];

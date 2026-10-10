@@ -52,7 +52,7 @@ export default function AboutSection() {
     Promise.all([
       fetch("/api/leetcode").then(r => r.json()).catch(() => null),
       fetch("/api/codeforces").then(r => r.json()).catch(() => null),
-      fetch("/api/codechef").then(r => r.json()).catch(() => null),
+      fetch("/api/codechef", { cache: "no-store" }).then(r => r.json()).catch(() => null),
       fetch("/api/atcoder").then(r => r.json()).catch(() => null),
     ]).then(([lc, cf, cc, ac]) => {
       let solved = 0;

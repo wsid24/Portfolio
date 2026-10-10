@@ -464,9 +464,25 @@ function CodeforcesCard() {
 
 function CodeChefCard() {
     const [data, setData] = useState<CodeChefData | null>(null);
+    const [lastUpdated, setLastUpdated] = useState<string | null>(null);
+    const [isLive, setIsLive] = useState(false);
+
+    const fetchData = () => {
+        fetch("/api/codechef", { cache: "no-store" })
+            .then((r) => r.json())
+            .then((d) => {
+                setData(d);
+                setLastUpdated(d.lastUpdated ?? null);
+                setIsLive(!d.error);
+            })
+            .catch(() => { });
+    };
 
     useEffect(() => {
-        fetch("/api/codechef").then((r) => r.json()).then(setData).catch(() => { });
+        fetchData();
+        // Re-fetch every 5 minutes so rating stays live
+        const interval = setInterval(fetchData, 5 * 60 * 1000);
+        return () => clearInterval(interval);
     }, []);
 
     if (!data) return <div className="glass-card p-6 sm:p-8"><LoadingCard /></div>;
@@ -474,17 +490,21 @@ function CodeChefCard() {
     const ratings = data.ratingHistory.map((r) => r.rating);
     const names = data.ratingHistory.map((r) => r.contestName);
 
-    // CodeChef star color tiers
+    // CodeChef star color tiers (matches official site colours)
     const getChefColor = (stars: number) => {
         if (stars >= 7) return "#FF0000"; // 7★ red
         if (stars >= 6) return "#CC00CC"; // 6★ purple
         if (stars >= 5) return "#FFBB00"; // 5★ yellow
-        if (stars >= 4) return "#0000FF"; // 4★ blue
-        if (stars >= 3) return "#3366FF"; // 3★ blue
+        if (stars >= 4) return "#684273"; // 4★ purple (ELO era)
+        if (stars >= 3) return "#3366CC"; // 3★ blue
         if (stars >= 2) return "#1E7D22"; // 2★ green
-        return "#f59e0b"; // default amber
+        return "#666666";                 // 1★ grey
     };
     const chefColor = getChefColor(data.stars);
+
+    const formattedUpdate = lastUpdated
+        ? new Date(lastUpdated).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+        : null;
 
     return (
         <motion.div
@@ -494,13 +514,34 @@ function CodeChefCard() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="glass-card hover:shadow-[0_0_30px_-5px_rgba(245,158,11,0.15)] transition-shadow duration-500 p-6 sm:p-8"
         >
-            <CardHeader
-                icon={<SiCodechef className="text-xl text-amber-500" />}
-                iconBg="bg-amber-500/10"
-                platform="CodeChef"
-                username={data.username}
-                link={`https://www.codechef.com/users/${data.username}`}
-            />
+            {/* Header row with live badge */}
+            <div className="flex items-start justify-between mb-1">
+                <div className="flex-1">
+                    <CardHeader
+                        icon={<SiCodechef className="text-xl text-amber-500" />}
+                        iconBg="bg-amber-500/10"
+                        platform="CodeChef"
+                        username={data.username}
+                        link={`https://www.codechef.com/users/${data.username}`}
+                    />
+                </div>
+                {/* Live indicator */}
+                <div className="flex flex-col items-end gap-1 ml-3 shrink-0 pt-1">
+                    <div className="flex items-center gap-1.5">
+                        <span
+                            className={`w-2 h-2 rounded-full ${isLive ? "bg-green-400 animate-pulse" : "bg-yellow-500"}`}
+                        />
+                        <span className={`text-[10px] font-semibold uppercase tracking-widest ${isLive ? "text-green-400" : "text-yellow-500"}`}>
+                            {isLive ? "Live" : "Cached"}
+                        </span>
+                    </div>
+                    {formattedUpdate && (
+                        <span className="text-[10px] text-[var(--fg-faint)]">
+                            Updated {formattedUpdate}
+                        </span>
+                    )}
+                </div>
+            </div>
 
             {/* Max / Current Rating */}
             <div className="mb-6">
@@ -534,10 +575,11 @@ function CodeChefCard() {
             {/* Stat boxes */}
             <div className="grid grid-cols-3 gap-3 mb-6">
                 <StatBox icon={<span>⚔</span>} value={data.contestsParticipated.toString()} label="Contests" />
-                <StatBox icon={<span>✓</span>} value={data.totalProblemsSolved.toString()} label="Solved" />
+                <StatBox icon={<span>✓</span>} value={data.totalProblemsSolved?.toString() ?? "—"} label="Solved" />
                 <StatBox icon={<span>🌍</span>} value={`#${data.globalRank.toLocaleString()}`} label="Global" />
             </div>
         </motion.div>
+
     );
 }
 

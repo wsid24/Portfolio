@@ -32,7 +32,7 @@ const PLATFORMS = [
     icon: SiCodechef,
     bgHover: "hover:bg-[#5B4638]/10",
     borderHover: "group-hover:border-[#5B4638]",
-    href: "https://www.codechef.com/users/who_is_sid",
+    href: "https://www.codechef.com/users/insane_007",
   },
   {
     id: "atcoder",
