@@ -1,41 +1,41 @@
-import type { Metadata } from "next";
-import { Inter, Outfit } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Instrument_Serif, DM_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "@/components/ThemeProvider";
+import { THEME_BOOT_SCRIPT } from "@/lib/themeBoot";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit", weight: ["300","400","500","600","700","800","900"] });
+const display = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-display",
+});
+const sans = DM_Sans({ subsets: ["latin"], variable: "--font-sans" });
+const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
-  title: "Siddhant Wani",
-  description: "Full-Stack Engineer · AI Systems Builder · Competitive Programmer. Codeforces Expert, LeetCode Guardian. Building fast, intelligent web systems.",
+  title: "Siddhant Wani — Software Engineer",
+  description:
+    "Software Engineer · Backend & Distributed Systems · AI / RAG Systems · Competitive Programmer. LeetCode Guardian, Codeforces Expert, CodeChef 4★.",
   keywords: ["Siddhant Wani", "Full Stack Developer", "Competitive Programmer", "AI Engineer", "LeetCode", "Codeforces", "Next.js"],
   authors: [{ name: "Siddhant Wani" }],
 };
 
-const themeInitScript = `
-(function(){
-  try {
-    var stored = localStorage.getItem('theme');
-    // Default to dark
-    var theme = stored === 'light' ? 'light' : 'dark';
-    var root = document.documentElement;
-    if (theme === 'dark') root.classList.add('dark'); else root.classList.remove('dark');
-    root.dataset.theme = theme;
-    root.style.colorScheme = theme;
-  } catch (e) {}
-})();
-`;
+export const viewport: Viewport = {
+  themeColor: "#040404", // updated to the light paper colour at runtime when light mode is active
+};
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-motion="on" data-theme="dark" suppressHydrationWarning className={`${display.variable} ${sans.variable} ${mono.variable}`}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var m=sessionStorage.getItem('motion');if(m!=='off'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro-pending')}else{document.documentElement.dataset.motion='off'}}catch(e){}`,
+          }}
+        />
       </head>
-      <body className={`${inter.variable} ${outfit.variable} ${inter.className} antialiased`}>
-        <ThemeProvider>{children}</ThemeProvider>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

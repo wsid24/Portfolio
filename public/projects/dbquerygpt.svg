@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+<defs>
+  <radialGradient id="glow" cx="50%" cy="46%" r="60%"><stop offset="0" stop-color="#1d1b19"/><stop offset="1" stop-color="#070707"/></radialGradient>
+  <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" fill="none" stroke="#ffffff" stroke-opacity=".035" stroke-width="1"/></pattern>
+  
+</defs>
+<rect width="1600" height="1000" fill="url(#glow)"/><rect width="1600" height="1000" fill="url(#grid)"/>
+
+<g fill="none" stroke="#f2efe9" stroke-width="34" stroke-linecap="round"><path d="M749.6 785.6 A290 290 0 1 1 945.0 248.9"/><path d="M1056.1 363.9 A290 290 0 0 1 1083.7 439.7"/><path d="M1089.8 510.1 A290 290 0 0 1 1075.8 589.6"/><path d="M1045.9 653.7 A290 290 0 0 1 994.0 715.5"/><path d="M936.1 756.1 A290 290 0 0 1 860.3 783.7"/></g>
+<g fill="none" stroke="#f2efe9" stroke-width="30" stroke-linejoin="round">
+  <ellipse cx="800" cy="405" rx="150" ry="52"/>
+  <path d="M650 405 V585 A150 52 0 0 0 950 585 V405"/>
+</g>
+<circle cx="800" cy="545" r="58" fill="#f2efe9"/><rect x="742" y="487" width="116" height="58" fill="#f2efe9"/>
+<text x="800" y="925" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="30" letter-spacing="6" fill="#8f8d88">NATURAL LANGUAGE → SQL</text>
+</svg>

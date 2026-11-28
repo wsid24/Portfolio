@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+<defs>
+  <radialGradient id="glow" cx="50%" cy="46%" r="60%"><stop offset="0" stop-color="#1d1b19"/><stop offset="1" stop-color="#070707"/></radialGradient>
+  <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" fill="none" stroke="#ffffff" stroke-opacity=".035" stroke-width="1"/></pattern>
+  
+</defs>
+<rect width="1600" height="1000" fill="url(#glow)"/><rect width="1600" height="1000" fill="url(#grid)"/>
+
+<rect x="250" y="130" width="1100" height="740" rx="36" fill="#f6f5f2" stroke="#8f8d88" stroke-opacity=".25"/>
+<circle cx="470" cy="330" r="80" fill="none" stroke="#6f6c66" stroke-width="7"/>
+<rect x="880" y="250" width="330" height="210" rx="20" fill="none" stroke="#3a3936" stroke-width="7"/>
+<path d="M330 690 C 420 470, 560 470, 700 600 S 960 700, 1080 470" fill="none" stroke="#111" stroke-width="8" stroke-linecap="round"/>
+<path d="M820 740 H1040" stroke="#3a3936" stroke-width="7" stroke-linecap="round"/>
+<text x="380" y="815" font-family="Bradley Hand, 'Segoe Print', 'Comic Sans MS', cursive" font-size="54" fill="#55524c" font-style="italic">think · sketch · ship</text>
+<circle cx="1080" cy="470" r="13" fill="#ff7a3d"/>
+<path d="M1080 470 l60 34 l-26 6 l14 30 l-14 6 l-14 -30 l-20 18 z" fill="#111"/>
+</svg>
