@@ -74,7 +74,7 @@ void main(){
   // crisp mode: at rest the <img> shows the upper ~half; dots only fill the fading lower part.
   // As soon as scrolling starts the image cross-fades out and every dot takes over.
   float fromTop = .5 - position.y;
-  float restDots = smoothstep(.52, .78, fromTop);
+  float restDots = smoothstep(.72, .92, fromTop);
   float handoff = smoothstep(0., .1, uProgress);
   float crisp = mix(1., max(restDots, handoff), uCrisp);
   vAlpha = crisp * aAlpha * reveal * uFade * mix(edge, 1., drift) * (1. - smoothstep(.7, 1., t));

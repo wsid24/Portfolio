@@ -15,13 +15,19 @@ export const PROFILE = {
  * saved variants below (both image files are kept in public/images/).
  */
 export const PORTRAIT_VARIANTS = {
+  // v4 (current): standing photo, zoomed head & shoulders, plain black tee
+  tee: {
+    src: "/images/siddhant-tee.webp",
+    srcLight: "/images/siddhant-tee-light.webp",
+    height: "clamp(320px, calc(100svh - 360px), 660px)",
+  },
   // v3 (unused): studio headshot — low-key on black (dark) / high-key cutout (light)
   studio: {
     src: "/images/siddhant-studio.webp",
     srcLight: "/images/siddhant-studio-light.webp",
     height: "clamp(320px, calc(100svh - 360px), 640px)",
   },
-  // v2 (current): beach photo, wider crop with full shoulders
+  // v2: beach photo, wider crop with full shoulders
   wide: {
     src: "/images/siddhant-bust-wide.webp",
     srcLight: "/images/siddhant-bust-wide-light.webp",
@@ -34,7 +40,7 @@ export const PORTRAIT_VARIANTS = {
     height: "clamp(260px, calc(100svh - 440px), 520px)",
   },
 };
-export const HERO_PORTRAIT = PORTRAIT_VARIANTS.wide;
+export const HERO_PORTRAIT = PORTRAIT_VARIANTS.tee;
 
 export const SOCIALS = [
   { label: "GitHub", href: "https://github.com/wsid24" },
