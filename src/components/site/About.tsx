@@ -9,6 +9,24 @@ export default function About() {
   const [active, setActive] = useState(0);
   const host = useRef<HTMLDivElement>(null);
   const field = useRef<ReturnType<typeof mountSignalField> | null>(null);
+  const copy = useRef<HTMLDivElement>(null);
+
+  // underline sweep under the key phrases, once, when the paragraph scrolls into view
+  useEffect(() => {
+    const el = copy.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          el.classList.add("is-inview");
+          io.disconnect();
+        }
+      },
+      { threshold: 0.45 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!host.current) return;
@@ -41,7 +59,7 @@ export default function About() {
           <br />
           <em>Optimizing algorithms.</em>
         </h2>
-        <div className="about-copy" data-reveal>
+        <div className="about-copy" data-reveal ref={copy}>
           <p>
             I am a <strong>Software Engineer</strong> focused on <strong>backend &amp; distributed systems</strong> and{" "}
             <strong>AI / RAG systems</strong>. Competitive programming is where it started — LeetCode Guardian,

@@ -15,7 +15,13 @@ export const PROFILE = {
  * saved variants below (both image files are kept in public/images/).
  */
 export const PORTRAIT_VARIANTS = {
-  // v4 (current): standing photo, zoomed head & shoulders, plain black tee
+  // v5 (current): garden photo, black polo, head → chest
+  polo: {
+    src: "/images/siddhant-polo.webp",
+    srcLight: "/images/siddhant-polo-light.webp",
+    height: "clamp(320px, calc(100svh - 360px), 660px)",
+  },
+  // v4: standing photo, zoomed head & shoulders, plain black tee
   tee: {
     src: "/images/siddhant-tee.webp",
     srcLight: "/images/siddhant-tee-light.webp",
@@ -40,7 +46,7 @@ export const PORTRAIT_VARIANTS = {
     height: "clamp(260px, calc(100svh - 440px), 520px)",
   },
 };
-export const HERO_PORTRAIT = PORTRAIT_VARIANTS.tee;
+export const HERO_PORTRAIT = PORTRAIT_VARIANTS.polo;
 
 export const SOCIALS = [
   { label: "GitHub", href: "https://github.com/wsid24" },
