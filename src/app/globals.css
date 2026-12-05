@@ -184,7 +184,7 @@ html[data-motion="off"] .grain { animation: none; }
 .portrait-fallback {
   position: absolute;
   left: 50%; transform: translateX(-50%);
-  top: 100px;
+  top: var(--portrait-top, 100px);
   height: var(--portrait-h, clamp(260px, calc(100svh - 440px), 520px)); width: auto;
   object-fit: cover;
   transition: opacity 0.8s var(--ease);
@@ -197,7 +197,7 @@ html[data-motion="off"] .grain { animation: none; }
   mask-image: linear-gradient(#000 72%, transparent 92%);
 }
 @media (max-width: 860px) {
-  .portrait-fallback { top: 96px; height: clamp(220px, 36svh, 360px); }
+  .portrait-fallback { top: var(--portrait-top, 150px); height: var(--portrait-h, clamp(200px, 40svh, 420px)); }
 }
 
 .motion-toggle {
@@ -308,7 +308,14 @@ main { position: relative; z-index: 1; }
 @keyframes pulse { 0% { transform: scale(0.4); opacity: 1; } 100% { transform: scale(1.8); opacity: 0; } }
 
 .hero-content { margin-top: auto; padding-top: 40px; position: relative; text-align: center; }
-.hero-kicker { color: var(--ink-soft); margin-bottom: 18px; display: flex; align-items: center; justify-content: center; gap: 14px; text-shadow: 0 0 18px var(--hero-shadow); }
+/* sits over the portrait's chest, so it gets a small frosted chip to stay legible in both themes */
+.hero-kicker {
+  color: var(--ink-soft); margin: 0 auto 18px; width: fit-content;
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  padding: 7px 14px; border-radius: 999px;
+  background: var(--chip-bg); border: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
 .hero-kicker::before, .hero-kicker::after { content: none; }
 .hero h1 {
   font-family: var(--font-display), Georgia, serif; font-weight: 400;
@@ -843,3 +850,6 @@ html.has-cursor.cursor-visible .cursor-disc.is-label + .cursor-label { opacity: 
   .grain, .pulse::after, .scroll-cue i { animation: none; }
 }
 @media (max-width: 860px) { .hide-sm { display: none; } }
+@media (max-width: 600px) { .topline-rest { display: none; } }
+@media (max-width: 420px) { .hero-kicker { font-size: 9.5px; letter-spacing: 0.1em; padding: 6px 12px; white-space: nowrap; } }
+@media (max-width: 400px) { .kicker-pre { display: none; } }

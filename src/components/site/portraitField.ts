@@ -225,6 +225,7 @@ export function mountPortraitField(opts: {
     layout();
     const ro = new ResizeObserver(layout);
     ro.observe(container);
+    ro.observe(anchor); // the portrait is resized per device — keep the dots aligned with it
 
 
     let raf = 0;

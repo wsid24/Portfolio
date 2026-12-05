@@ -38,7 +38,8 @@ export default function Hero() {
 
       <div className="hero-topline mono hero-fade">
         <span className="live">
-          <span className="pulse" /> {PROFILE.headline}
+          <span className="pulse" /> {PROFILE.headline.split(" · ")[0]}
+          <span className="topline-rest"> · {PROFILE.headline.split(" · ").slice(1).join(" · ")}</span>
         </span>
         <span className="hide-sm">Based in {PROFILE.location} · IST {clock}</span>
       </div>
@@ -68,7 +69,9 @@ export default function Hero() {
       </aside>
 
       <div className="hero-content">
-        <p className="hero-kicker mono hero-fade">Undergraduate at PICT · AI &amp; Data Science</p>
+        <p className="hero-kicker mono hero-fade">
+          <span className="kicker-pre">Undergraduate at </span>PICT · AI &amp; Data Science
+        </p>
 
         <h1>
           <span className="line-mask">

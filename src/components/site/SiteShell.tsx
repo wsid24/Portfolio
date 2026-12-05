@@ -186,6 +186,52 @@ export default function SiteShell() {
     };
   }, [motion, ready]);
 
+  // Size & place the portrait from the real layout of the hero on this device: just below the top
+  // line, with its faded bottom tucked behind the kicker chip, never wider than the screen allows.
+  useEffect(() => {
+    const img = anchor.current;
+    if (!img) return;
+    const docTop = (el: HTMLElement) => {
+      let y = 0;
+      for (let n: HTMLElement | null = el; n; n = n.offsetParent as HTMLElement | null) y += n.offsetTop;
+      return y; // offsets ignore transforms, so intro / parallax animations don't skew the measurement
+    };
+    let lastW = 0;
+    const fit = (force = false) => {
+      const vw = window.innerWidth;
+      const narrow = vw <= 860;
+      // on phones the browser toolbar changes the height while scrolling — only refit on width changes
+      if (!force && narrow && vw === lastW) return;
+      lastW = vw;
+      const topline = document.querySelector<HTMLElement>(".hero-topline");
+      const kicker = document.querySelector<HTMLElement>(".hero-kicker") ?? document.querySelector<HTMLElement>(".hero-content");
+      if (!topline || !kicker) return;
+      let top = narrow ? docTop(topline) + topline.offsetHeight + 12 : 100;
+      const room = docTop(kicker) + kicker.offsetHeight * 0.5 - top;
+      const aspect = img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 1.3;
+      // phones may run a little wider than the screen: the image's side margins are transparent
+      const maxH = Math.min((vw * (narrow ? 1.22 : 0.62)) / aspect, narrow ? 600 : Math.min(980, window.innerHeight * 0.76));
+      const h = Math.max(narrow ? 190 : 280, Math.min(room / 0.86, maxH));
+      // if it's capped, centre it in the space instead of leaving a gap above the name
+      const leftover = room - h * 0.86;
+      if (leftover > 0) top += leftover * 0.5;
+      img.style.setProperty("--portrait-top", `${Math.round(top)}px`);
+      img.style.setProperty("--portrait-h", `${Math.round(h)}px`);
+    };
+    const refit = () => fit();
+    const force = () => fit(true);
+    force();
+    img.addEventListener("load", force);
+    window.addEventListener("resize", refit);
+    window.addEventListener("orientationchange", force);
+    document.fonts?.ready.then(force);
+    return () => {
+      img.removeEventListener("load", force);
+      window.removeEventListener("resize", refit);
+      window.removeEventListener("orientationchange", force);
+    };
+  }, [portraitSrc, ready]);
+
   // portrait point cloud
   useEffect(() => {
     if (!ready || !motion || !canvasHost.current || !anchor.current) {
@@ -227,7 +273,6 @@ export default function SiteShell() {
           src={portraitSrc}
           alt=""
           className={`portrait-fallback ${webgl ? "is-crisp" : ""}`}
-          style={{ ["--portrait-h" as string]: HERO_PORTRAIT.height }}
           fetchPriority="high"
         />
         <div ref={canvasHost} style={{ position: "absolute", inset: 0 }} />
